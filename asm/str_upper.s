@@ -1,3 +1,6 @@
+#rdi: input ptr to string
+#rdi: output ptr to string in uppercase
+
 .intel_syntax noprefix
 .global str_upper
 

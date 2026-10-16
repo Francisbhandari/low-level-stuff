@@ -1,3 +1,6 @@
+#rdi: input upper case char in lowest byte
+#rax: output lower case char in lowest byte
+
 .intel_syntax noprefix
 .global chr_lower
 

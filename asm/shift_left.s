@@ -1,3 +1,6 @@
+#rdi: input
+#rax: output rdi shifted left by 4
+
 .intel_syntax noprefix
 .global shift_left_by_4
 

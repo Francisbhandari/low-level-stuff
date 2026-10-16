@@ -1,3 +1,6 @@
+#rdi: input
+#rax: output second byte of rdi
+
 .intel_syntax noprefix
 .global second_byte
 

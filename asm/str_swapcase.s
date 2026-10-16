@@ -1,3 +1,6 @@
+#rdi: input ptr to string
+#rdi: output ptr to string with string case swapped
+
 .intel_syntax noprefix
 .global str_swapcase
 
