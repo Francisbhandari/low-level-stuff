@@ -1,11 +1,12 @@
 #rdi: input int value
-#rsi: input buffer for storing converted string
+#rsi: input buffer for output
 
 .intel_syntax noprefix
 .global itoa
 
 itoa:
 push r14
+xor r14, r14
 xor r8, r8
 mov rax, rdi
 mov rcx, 10
@@ -24,7 +25,6 @@ div rcx
 push rdx
 test rax, rax
 jnz loop1
-#push rdx
 
 mov r9, r8
 
@@ -42,7 +42,6 @@ inc rsi
 dec r9
 cmp r9, 0
 jne loop2
-
 mov rax, r8
 pop r14
 ret

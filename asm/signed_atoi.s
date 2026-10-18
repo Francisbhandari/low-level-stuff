@@ -8,6 +8,7 @@
 
 atoi:
 xor rax, rax
+xor r8, r8
 cmp byte ptr [rdi], '-'
 jne loop
 mov r8, 1
