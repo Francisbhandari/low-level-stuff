@@ -1,3 +1,4 @@
+#link using: ld summing_argv.o ./atoi.so ./itoa.s -o summing_argv
 #input numbers from command line arguments
 #output on STDOUT
 

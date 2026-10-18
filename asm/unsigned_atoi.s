@@ -1,6 +1,6 @@
 #requires atoi_digit.so
 #rdi: input ptr to digit string
-#rax: output signed int
+#rax: output digit int
 
 .intel_syntax noprefix
 .global atoi
@@ -8,11 +8,6 @@
 
 atoi:
 xor rax, rax
-xor r8, r8
-cmp byte ptr [rdi], '-'
-jne loop
-mov r8, 1
-inc rdi
 
 loop:
 push rax
@@ -24,11 +19,6 @@ add rax, rcx
 inc rdi
 cmp byte ptr [rdi], 0
 jne loop
-
-cmp r8, 1
-jne here
-neg rax
-here:
 ret
 
 atoi_digit:
