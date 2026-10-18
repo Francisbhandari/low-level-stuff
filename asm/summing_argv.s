@@ -1,3 +1,6 @@
+#input numbers from command line arguments
+#output on STDOUT
+
 .intel_syntax noprefix
 .global _start
 
