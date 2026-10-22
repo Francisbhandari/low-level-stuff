@@ -1,5 +1,5 @@
 #as calculator.s -o calculator.o
-#ld calculator.o ./atoi.so ./itoa.so -o calculator
+#ld calculator.o atoi.o itoa.o -o calculator
 #./calculator operand operator operand
 
 .intel_syntax noprefix

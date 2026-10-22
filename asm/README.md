@@ -30,9 +30,13 @@ as shared_file.s -o shared_file.o
 ld -shared shared_file.o -o shared_file.so
 ```
 
-4. Linking a Shared Object
+4. Linking a Shared Object dynamic link
 ```bash
-ld ./shared_file.so file.o -o file
+ld ./shared_file.so file.o -dynamic-linker /lib64/ld-linux-x86-64.so.2 -o file
+```
+or static linking using object files
+```bash
+ld ./object_file.o file.o -o file
 ```
 
 ## Executing

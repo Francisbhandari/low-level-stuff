@@ -1,4 +1,3 @@
-#requires atoi_digit.so
 #rdi: input ptr to digit string
 #rax: output signed int
 

@@ -1,5 +1,5 @@
 #as printf.s -o printf.o
-#ld printf.o ./atoi.so ./itoa.so -o printf
+#ld printf.o atoi.o itoa.o -o printf
 #./printf strings str_args
 
 .intel_syntax noprefix
