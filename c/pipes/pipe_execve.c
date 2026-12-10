@@ -15,13 +15,13 @@ int main(){
 		dup2(fds[0], STDIN_FILENO);
 		close(fds[0]);
 		close(fds[1]);	//unused
-		char *argv[] = {"middle_program.py", NULL};
-		if(execve("./middle_program.py", argv, NULL) < 0) exit(-1);
+		char *argv[] = {"print_ucase.py", NULL};
+		if(execve("./print_ucase.py", argv, NULL) < 0) exit(-1);
 	}
 	else{	//parent
 		char buff[100];
 		close(fds[0]);
-		printf("Start entering\n");	
+		printf("Start entering, print exit to exit\n");	
 		while(1){
 			scanf("%99s", buff);
 			write(fds[1], buff, strlen(buff));
