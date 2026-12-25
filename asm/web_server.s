@@ -38,6 +38,28 @@ syscall
 #saving the socket fd for the current accepted client
 push rax
 
+#fork
+mov rax, 57
+syscall
+
+test ax, ax
+jz child_process
+#close the accepted socket in parent
+pop rdi
+mov rax, 3
+syscall
+jmp queue
+
+
+child_process:
+#close the listening socket in child
+pop rbx
+pop rdi
+mov rax, 3
+syscall
+
+push rbx
+
 #read
 mov rdi, [rsp]
 sub rsp, 200
@@ -95,7 +117,6 @@ pop rdi
 mov rax, 3
 syscall
 
-jmp queue
 
 #exit
 mov rdi, 0
