@@ -25,6 +25,7 @@ mov rsi, 0
 mov rax, 50
 syscall
 
+queue:
 #accept
 mov rdi, [rsp]
 #lea rsi, [rip+addr_client]
@@ -39,27 +40,62 @@ push rax
 
 #read
 mov rdi, [rsp]
-lea rsi, [rsp+16]
+sub rsp, 200
+lea rsi, [rsp]
 mov rdx, 200
 mov rax, 0
 syscall
 
-#write
-mov rdi, [rsp]
+#open file
+lea rdi, [rsp+3]
+loop1:
+inc rdi
+cmp byte ptr [rdi], ' '
+jne loop1
+mov byte ptr [rdi], 0
+lea rdi, [rsp+4]
+mov rsi, 0
+mov rax, 2
+syscall
+mov rbx, rax
+
+#read file
+mov rdi, rax
+lea rsi, [rsp]
+mov rdx, 200
+mov rax, 0
+syscall
+push rax
+
+#close file
+mov rdi,rbx
+mov rax, 3
+syscall
+
+
+pop rbx
+#write response header
+mov rdi, [rsp+200]
 lea rsi, [rip+response]
 mov rdx, 19
 mov rax, 1
 syscall
 
-#close accepted connection socket
+#write response body
+mov rdi, [rsp+200]
+lea rsi, [rsp]
+#lea rsi, [rip+response]
+mov rdx, rbx
+mov rax, 1
+syscall
+
+add rsp, 200
+#close accepted connection
 pop rdi
 mov rax, 3
 syscall
 
-#close listening socket
-pop rdi
-mov rax, 3
-syscall
+jmp queue
 
 #exit
 mov rdi, 0
