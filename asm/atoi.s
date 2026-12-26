@@ -1,9 +1,9 @@
 #rdi: input ptr to digit string
 #rax: output signed int
+#before calling this function atoi, save rax, r8, rdi, rcx yourself
 
 .intel_syntax noprefix
 .global atoi
-.global atoi_digit
 
 atoi:
 xor rax, rax
@@ -16,14 +16,16 @@ inc rdi
 loop:
 push rax
 call atoi_digit
-mov rcx, rax
+movzx rcx, al
 pop rax
+cmp cl, 0xff
+je end
 imul rax, 10
 add rax, rcx
 inc rdi
-cmp byte ptr [rdi], 0
-jne loop
+jmp loop
 
+end:
 cmp r8, 1
 jne here
 neg rax
@@ -31,7 +33,20 @@ here:
 ret
 
 atoi_digit:
-mov rax, 0
-mov al, [rdi]
+push rbx
+movzx rax, byte ptr [rdi]
+mov bl, al
 and al, 0x0f
+and bl, 0xf0
+cmp bl, 0x30
+jne not_number
+cmp al, 9
+ja not_number
+cmp al, 0
+jb not_number
+pop rbx
+ret
+not_number:
+mov al, 0xff
+pop rbx
 ret
