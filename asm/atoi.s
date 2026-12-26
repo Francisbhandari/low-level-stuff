@@ -42,8 +42,6 @@ cmp bl, 0x30
 jne not_number
 cmp al, 9
 ja not_number
-cmp al, 0
-jb not_number
 pop rbx
 ret
 not_number:
